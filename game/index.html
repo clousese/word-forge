@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORD FORGE — melt letters into words</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game">
+  <header class="hud">
+    <div class="brand">WORD<span> FORGE</span></div>
+    <div class="hud-stats">
+      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="score-value">0</span></div>
+      <div class="stat"><span class="stat-label">WORDS</span><span class="stat-value" id="words-value">0</span></div>
+      <div class="stat"><span class="stat-label">STREAK</span><span class="stat-value" id="streak-value">0</span></div>
+    </div>
+    <div class="heat">
+      <div class="heat-label">FORGE HEAT <span id="heat-seconds">90s</span></div>
+      <div class="heat-bar"><div class="heat-fill" id="heat-fill"></div></div>
+    </div>
+  </header>
+
+  <main class="board">
+    <section class="word-area">
+      <div class="word-caption">YOUR WORD — PRESS ENTER TO FORGE IT</div>
+      <div class="word-box" id="word-box" aria-live="polite"></div>
+      <div class="feedback" id="feedback">FORGE YOUR FIRST WORD!</div>
+      <div class="tray" id="tray" aria-label="letter tray"></div>
+      <div class="actions">
+        <button type="button" class="action forge" data-action="forge">FORGE&nbsp;↵</button>
+        <button type="button" class="action clear" data-action="clear">CLEAR&nbsp;␛</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="panel-title">FORGED WORDS</div>
+        <ul class="forged-list" id="forged-list"></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-title">BEST WORD</div>
+        <div class="best-value" id="best-value">—</div>
+        <div class="panel-note">Golden letters J Q X Z are worth double and pay a GOLD RUSH bonus. Three forged words in a row pay a streak bonus.</div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="overlay" id="overlay-title">
+    <div class="card">
+      <h1>WORD <span>FORGE</span></h1>
+      <p class="tagline">Melt letters into words before the forge goes cold.</p>
+      <div class="rules">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Build a word</b> from the letter tray — type the letters or click the tiles.</li>
+          <li><b>Press ENTER</b> (or FORGE) to melt it into the forge. Real words of 3 letters or more score: letter values × word length.</li>
+          <li><b>Every forged word adds fuel.</b> The forge clock ticks down the whole round, and forged words buy it back. When the clock hits zero, the forge goes cold and the round ends.</li>
+          <li><b>Golden letters J Q X Z</b> are worth double and pay a GOLD RUSH bonus of +10. Three forged words in a row pay a streak bonus of +15.</li>
+          <li><b>A word the forge does not know</b> cools it by 3 seconds. Keep forging!</li>
+        </ol>
+        <h2>THE TWIST</h2>
+        <p>The clock is your enemy <i>and</i> your reward: every word buys time, so a long word is worth far more than a safe short one. Chase the big words and the forge never cools.</p>
+        <h2>CONTROLS</h2>
+        <p>Type letters or click tiles · <b>ENTER</b> forge · <b>BACKSPACE</b> take a letter back · <b>ESC</b> clear the word · <b>R</b> forge again after the round ends</p>
+      </div>
+      <button type="button" class="action start" data-action="start">START FORGING — ENTER</button>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="overlay-over">
+    <div class="card">
+      <h1 class="cold">THE FORGE GOES COLD</h1>
+      <p class="tagline">The fire is out — but look what you forged.</p>
+      <div class="final-score" id="final-score">0</div>
+      <div class="final-rank" id="final-rank">APPRENTICE SMITH</div>
+      <div class="final-grid">
+        <div class="final-cell"><span class="final-label">WORDS FORGED</span><span class="final-value" id="final-words">0</span></div>
+        <div class="final-cell"><span class="final-label">BEST WORD</span><span class="final-value" id="final-best">—</span></div>
+        <div class="final-cell"><span class="final-label">LONGEST WORD</span><span class="final-value" id="final-longest">—</span></div>
+        <div class="final-cell"><span class="final-label">BEST STREAK</span><span class="final-value" id="final-streak">0</span></div>
+      </div>
+      <button type="button" class="action start" data-action="restart">FORGE AGAIN — R</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
